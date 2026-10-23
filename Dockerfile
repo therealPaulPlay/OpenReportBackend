@@ -1,5 +1,5 @@
-# Environment Image
-FROM node:22-alpine
+# Environment image
+FROM node:26-alpine
 
 # Create app directory
 WORKDIR /usr/src/app
