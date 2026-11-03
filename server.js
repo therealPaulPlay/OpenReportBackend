@@ -1,6 +1,6 @@
 import express from 'express';
-import requestIp from 'request-ip';
 import cors from 'cors';
+import proxyaddr from 'proxy-addr';
 import 'dotenv/config'; // Load environment variables
 
 // Router Imports
@@ -39,7 +39,11 @@ app.use((req, res, next) => {
         express.json()(req, res, next); // Parse request bodies as json
     }
 });
-app.use(requestIp.mw());
+
+app.use((req, _res, next) => {
+    req.clientIp = proxyaddr(req, (_addr, i) => i < process.env.TRUSTED_PROXIES_COUNT);
+    next();
+});
 
 // Database Connection
 connectDB();

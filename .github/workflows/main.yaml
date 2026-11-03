@@ -25,7 +25,7 @@ jobs:
             cd ${{ secrets.WORK_DIR }}
 
             # Write .env file from secret
-            echo "${{ secrets.ENV_FILE }}" > .env
+            echo '${{ secrets.ENV_FILE }}' > .env
 
             # Pull latest changes from Git
             git checkout ${{ secrets.MAIN_BRANCH }}
@@ -37,12 +37,12 @@ jobs:
             # Check if container openreport-server exists
             if ! docker ps -a --format '{{.Names}}' | grep -q "^openreport-server$"; then
               echo "Container openreport-server does not exist, creating..."
-              docker run -d -p 3005:3005 --network host --restart unless-stopped --name openreport-server --env-file .env openreport-server
+              docker run -d -p 3005:3005 --network host --restart unless-stopped --name openreport-server openreport-server
             else
               echo "Container openreport-server exists, stopping and removing..."
               docker stop openreport-server || true
               docker rm openreport-server || true
-              docker run -d -p 3005:3005 --network host --restart unless-stopped --name openreport-server --env-file .env openreport-server
+              docker run -d -p 3005:3005 --network host --restart unless-stopped --name openreport-server openreport-server
             fi
           EOF
 

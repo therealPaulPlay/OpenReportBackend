@@ -2,7 +2,7 @@ import rateLimit from 'express-rate-limit';
 
 const loginLimiter = rateLimit({
     windowMs: 60 * 1000,
-    keyGenerator: (req) => req.clientIp, // Use correct ip and not the one of the proxy. This uses request-ip pkg
+    keyGenerator: (req) => req.clientIp, // Use correct ip and not the one of the proxy
     max: 5,
     message: 'Too many login attempts from this IP, please try again later.'
 });
