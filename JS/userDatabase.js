@@ -17,8 +17,7 @@ export async function testDatabaseConnection(details) {
 
 // Execute query on user database and ensure the connection is closed
 export async function executeOnUserDatabase(details, query, params = [], usePreparedStatements = true) {
-    const { db_host: host, db_user_name: user, db_password: encryptedPassword, db_database: database, db_port: port } = details;
-    const password = decryptPassword(encryptedPassword); // Decrypt password here
+    const { db_host: host, db_user_name: user, db_password: password, db_database: database, db_port: port } = details;
 
     try {
         const connection = await mysql.createConnection({ host, user, password, database, port });
